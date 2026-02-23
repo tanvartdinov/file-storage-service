@@ -13,6 +13,8 @@ class FileId:
     def __post_init__(self):
         if not isinstance(self.value, str):
             raise InvalidFileId(self.value)
+        if not self.value:
+            raise InvalidFileId(self.value)
         if not (8 <= len(self.value) <= 64):
             raise InvalidFileId(self.value)
         if not _ID_PATTERN.match(self.value):

@@ -6,7 +6,8 @@ from filestore.domain.models import FileId
 
 class TestFileId:
     def test_valid_fileid_created_success(self):
-        FileId("as-FE_3-53")
+        fid = FileId("as-FE_3-53")
+        assert str(fid) == "as-FE_3-53"
 
     def test_invalid_fileid_short_created_failed(self):
         with pytest.raises(InvalidFileId):
